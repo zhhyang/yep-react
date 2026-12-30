@@ -68,7 +68,11 @@ class InfiniteLoader extends React.PureComponent<InfiniteLoaderPropTypes, any> {
 
   isElementAtBottom(target: any, scrollThreshold = 0.8) {
     const clientHeight = target.clientHeight;
-
+    // Avoid false "at bottom" when scrollTop is 0 (e.g. content fits the viewport).
+    // See https://github.com/zhhyang/yep-react/issues/80
+    if (target.scrollTop === 0) {
+      return false;
+    }
     return target.scrollTop + clientHeight >= scrollThreshold * target.scrollHeight;
   }
 
